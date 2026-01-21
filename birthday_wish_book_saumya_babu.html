@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Birthday Wish Book – Babu</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#111;overflow:hidden}
+.book{width:100vw;height:100vh;position:relative;perspective:2000px}
+.page{width:100%;height:100%;position:absolute;top:0;left:0;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;flex-direction:column;transition:transform 1.2s ease;transform-origin:left}
+.page.hidden{transform:rotateY(-180deg)}
+/* PAGE 1 */
+.page1{background:#000}
+.bulb{position:absolute;width:20px;height:20px;border-radius:50%;animation:glow 1.5s infinite alternate}
+@keyframes glow{from{box-shadow:0 0 5px currentColor}to{box-shadow:0 0 25px currentColor}}
+.qr-box{margin-top:40px;padding:20px;border:3px dashed #fff;text-align:center}
+.qr-box img{width:160px}
+.scan-text{margin-top:15px;font-size:18px;color:#ffd700;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.4}}
+/* PAGE 2 */
+.page2{background:url('https://i.imgur.com/7bKQXyG.jpg') center/cover no-repeat;padding:60px;overflow:auto}
+.overlay{background:rgba(0,0,0,.65);padding:40px;border-radius:20px}
+.flower{position:absolute;width:40px;height:40px;background:url('https://i.imgur.com/JQ9QZQp.png') center/contain no-repeat}
+.butterfly{position:absolute;width:50px;height:50px;background:url('https://i.imgur.com/VxQxZxL.png') center/contain no-repeat;animation:fly 8s linear infinite}
+@keyframes fly{0%{left:-10%;top:20%}50%{left:50%;top:10%}100%{left:110%;top:30%}}
+.highlight span{background:linear-gradient(transparent 60%,#ffd700 60%)}
+/* PAGE 3 */
+.page3{background:#1a0033;text-align:center}
+.loader{border:6px solid #333;border-top:6px solid #fff;border-radius:50%;width:60px;height:60px;animation:spin 1s linear infinite;display:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cake{margin-top:30px}
+.candle{width:8px;height:30px;background:#fff;margin:0 auto;position:relative}
+.flame{width:12px;height:12px;background:orange;border-radius:50%;position:absolute;top:-12px;left:-2px;animation:flicker .3s infinite}
+@keyframes flicker{50%{transform:scale(.8)}}
+button{margin-top:30px;padding:12px 24px;border:none;border-radius:30px;font-size:16px;cursor:pointer}
+.fadeout{animation:fade 2s forwards}
+@keyframes fade{to{opacity:0}}
+</style>
+</head>
+<body>
+<div class="book">
+
+<!-- PAGE 1 -->
+<section class="page page1" id="p1">
+<div class="bulb" style="top:10px;left:10px;color:red"></div>
+<div class="bulb" style="top:10px;right:10px;color:yellow"></div>
+<div class="bulb" style="bottom:10px;left:10px;color:cyan"></div>
+<div class="bulb" style="bottom:10px;right:10px;color:lime"></div>
+<h1>Happy Birthday My Babu ❤️</h1>
+<div class="qr-box">
+<img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://YOUR-LINK-HERE" />
+<div class="scan-text">Scan this QR code and unlock your surprise ✨</div>
+</div>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page page2 hidden" id="p2">
+<div class="butterfly"></div>
+<div class="overlay highlight">
+<audio autoplay loop src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+<p>
+<span>My dearest Saumya, my Babu</span>, tum meri zindagi ka wo hissa ho jahan se meri har khushi shuru hoti hai. Teen saal pehle, 29 March ko, humara rishta sirf ek bond nahi bana, balki ek vaada bana – saath chalne ka, har haal mein ek‑dusre ka haath thaam kar. Tumhari muskaan meri thakaan mita deti hai, tumhari awaaz meri rooh ko sukoon deti hai. Tum ek loyal, caring aur beautiful wife ho, jiska pyaar mujhe har din strong banata hai.
+<br><br>
+Tumne mujhe sikhaya ki love sirf kehne ka naam nahi, balki har chhoti cheez mein mehsoos karne ka ehsaas hai. Jab bhi main kamzor pada, tum meri strength bani. Jab bhi duniya ne thakaya, tum meri safe place rahi. Tumhari aankhon mein jo sapne hain, main unhe poora karne ke liye har mumkin koshish karunga.
+<br><br>
+Aaj tumhara birthday hai, 12 May, aur main chahta hoon ki tum hamesha yaad rakho – tum meri zindagi ka sabse khoobsurat gift ho. Jaise phoolon ki khushboo hawa mein ghul jaati hai, waise hi tumhara pyaar meri saanson mein basa hai. Main wada karta hoon ki aane wale har saal, har birthday, har pal, main tumhe utna hi pyaar dunga jitna pehle din diya tha – balki usse bhi zyada.
+<br><br>
+Happy Birthday meri jaan, meri Babu. Tum mere dil ki dhadkan ho, meri zindagi ki roshni ho, aur hamesha rahogi. ❤️
+</p>
+<button onclick="nextPage()">Next Page ➜</button>
+</div>
+</section>
+
+<!-- PAGE 3 -->
+<section class="page page3 hidden" id="p3">
+<h2>Touch the page ✨</h2>
+<div class="loader" id="loader"></div>
+<div id="celebrate" style="display:none">
+<audio id="bdaySong" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"></audio>
+<h1>🎉 Happy Birthday Babu 🎉</h1>
+<div class="cake">
+<div class="candle" onclick="blow()"><div class="flame" id="flame"></div></div>
+<p style="margin-top:10px">🎂</p>
+</div>
+<p style="margin-top:20px">Babu, tumhari muskaan meri duniya hai. Aaj ka din sirf tumhara hai. Hamesha khush raho, hamesha mere saath raho. I love you endlessly ❤️</p>
+<button onclick="endPage()">Thank You</button>
+</div>
+</section>
+
+</div>
+<script>
+function nextPage(){document.getElementById('p1').classList.add('hidden');document.getElementById('p2').classList.remove('hidden')}
+document.getElementById('p3').addEventListener('click',()=>{
+ document.getElementById('loader').style.display='block';
+ setTimeout(()=>{
+  document.getElementById('loader').style.display='none';
+  document.getElementById('celebrate').style.display='block';
+ },2000)
+})
+function blow(){document.getElementById('flame').style.display='none';document.getElementById('bdaySong').play()}
+function endPage(){document.getElementById('p3').classList.add('fadeout')}
+</script>
+</body>
+</html>
